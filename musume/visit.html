@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museum - Visit</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Timetable Card */
+.timetable-card {
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.timetable-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Form hover */
+form input, form select, form textarea {
+  margin-bottom: 15px;
+}
+
+/* Accordion hover */
+.accordion-button:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+/* Section fade-in */
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+.fade-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/logo/logo.png" alt="Museum Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+      Museum
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link active" href="visit.html">Visit</a></li>
+        <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Visit Info -->
+<section class="py-5 mt-5 fade-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Plan Your Visit</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h4>Opening Hours</h4>
+        <div class="card timetable-card p-3 mb-4">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Monday - Friday: 10 AM - 6 PM</li>
+            <li class="list-group-item">Saturday: 10 AM - 8 PM</li>
+            <li class="list-group-item">Sunday: Closed</li>
+          </ul>
+        </div>
+
+        <h4>Contact Us</h4>
+        <p><strong>Address:</strong> 123 Museum Street, City, Country</p>
+        <p><strong>Email:</strong> info@museum.com</p>
+        <p><strong>Phone:</strong> +123 456 7890</p>
+
+        <!-- FAQ Accordion -->
+        <h4 class="mt-4">Visitor FAQ</h4>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq1">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                Are guided tours available?
+              </button>
+            </h2>
+            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes, guided tours are available for groups and individuals. Book in advance to reserve your spot.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                Is parking available?
+              </button>
+            </h2>
+            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes, we have a parking area for visitors near the museum entrance.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                Can I book tickets online?
+              </button>
+            </h2>
+            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes, tickets can be booked online via our website or on the day of your visit at the reception.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map & Booking Form -->
+      <div class="col-md-6">
+        <h4>Find Us</h4>
+        <div class="ratio ratio-16x9 mb-4">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086200374624!2d-122.4194155846808!3d37.77492977975907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064dfc0d9a1%3A0x8a2c8e3b37e58!2sSan%20Francisco%20Museum!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus" 
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <!-- Book Visit Form -->
+<h4>Book Your Visit</h4>
+<form id="visitForm" novalidate>
+  <div class="mb-3">
+    <input id="fullName" type="text" class="form-control" placeholder="Full Name" required>
+    <div class="invalid-feedback">Please enter your full name (at least two words).</div>
+  </div>
+
+  <div class="mb-3">
+    <input id="email" type="email" class="form-control" placeholder="Email Address" required>
+    <div class="invalid-feedback">Please enter a valid email address.</div>
+  </div>
+
+  <div class="mb-3">
+    <input id="phone" type="tel" class="form-control" placeholder="Phone Number" required>
+    <div class="invalid-feedback">Enter a valid phone number (10–15 digits). You can use +, spaces, or dashes.</div>
+  </div>
+
+  <div class="mb-3">
+    <select id="visitDate" class="form-select" required>
+      <option value="" selected>Select Date</option>
+      <!-- Use ISO values so JS can parse reliably -->
+      <option value="2025-10-15">Oct 15, 2025</option>
+      <option value="2025-11-02">Nov 2, 2025</option>
+      <option value="2025-12-10">Dec 10, 2025</option>
+    </select>
+    <div class="invalid-feedback">Please choose a valid future date.</div>
+  </div>
+
+  <div class="mb-3">
+    <select id="visitors" class="form-select" required>
+      <option value="" selected>Number of Visitors</option>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+    </select>
+    <div class="invalid-feedback">Please select how many visitors.</div>
+  </div>
+
+  <div class="mb-3">
+    <textarea id="requests" class="form-control" rows="3" placeholder="Special Requests (optional, max 300 chars)" maxlength="300"></textarea>
+    <div class="invalid-feedback">Special requests must be 300 characters or fewer.</div>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100">Submit</button>
+</form>
+
+
+<!-- Small Photo Showcase -->
+<section class="py-5 fade-section bg-light">
+  <div class="container">
+    <h3 class="text-center mb-4">Inside The Museum</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><img src="assets/images/gal1.jpg" class="img-fluid rounded shadow" alt="Photo 1"></div>
+      <div class="col-6 col-md-3"><img src="assets/images/gal2.jpg" class="img-fluid rounded shadow" alt="Photo 2"></div>
+      <div class="col-6 col-md-3"><img src="assets/images/gal3.jpg" class="img-fluid rounded shadow" alt="Photo 3"></div>
+      <div class="col-6 col-md-3"><img src="assets/images/gal4.jpg" class="img-fluid rounded shadow" alt="Photo 4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  <p class="mb-0">&copy; 2025 Museum. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // --- Fade-in sections (robust) ---
+  try {
+    const fadeSections = document.querySelectorAll('.fade-section');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('show');
+        });
+      }, { threshold: 0.1 });
+      fadeSections.forEach(section => observer.observe(section));
+    } else {
+      // fallback: just show everything
+      fadeSections.forEach(s => s.classList.add('show'));
+    }
+  } catch (err) {
+    console.error('Fade-in error:', err);
+    // Ensure content is visible even if something breaks
+    document.querySelectorAll('.fade-section').forEach(s => s.classList.add('show'));
+  }
+
+  // --- Validation for "Book Your Visit" form (only if present) ---
+  const form = document.getElementById('visitForm');
+  if (!form) return; 
+
+  const nameEl  = document.getElementById('fullName');
+  const emailEl = document.getElementById('email');
+  const phoneEl = document.getElementById('phone');
+  const dateEl  = document.getElementById('visitDate');
+  const countEl = document.getElementById('visitors');
+  const reqEl   = document.getElementById('requests');
+
+  const namePattern  = /^\s*[A-Za-z]{2,}(?:[.'\-\s][A-Za-z]{2,})+\s*$/; 
+  const emailPattern = /^[a-zA-Z0-9._%+-]{3,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; 
+  const phoneAllowed = /^[\d\s()+-]{10,20}$/;
+  const digitsCount = (s) => (s.match(/\d/g) || []).length;
+
+  function setValidity(el, ok, msg){
+    el.setCustomValidity('');
+    if (!ok) el.setCustomValidity(msg);
+    el.classList.toggle('is-invalid', !el.checkValidity());
+    el.classList.toggle('is-valid', el.checkValidity());
+  }
+  function isFutureOrToday(value){
+    const d = new Date(value + 'T00:00:00');
+    if (isNaN(d)) return false;
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    return d >= today;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nameOk  = namePattern.test(nameEl.value.trim());
+    const emailOk = emailPattern.test(emailEl.value.trim());
+    const phoneVal= phoneEl.value.trim();
+    const phoneOk = phoneAllowed.test(phoneVal) && digitsCount(phoneVal) >= 10 && digitsCount(phoneVal) <= 15;
+    const dateVal = dateEl.value;
+    const dateOk  = !!dateVal && isFutureOrToday(dateVal);
+    const countOk = !!countEl.value;
+    const reqOk   = (reqEl.value || '').length <= 300;
+
+    setValidity(nameEl,  nameOk,  'Please enter your full name (at least two words).');
+    setValidity(emailEl, emailOk, 'Enter a valid email (e.g., user123@example.com)'); /* UPDATED */
+    setValidity(phoneEl, phoneOk, 'Enter a valid phone number (10–15 digits).');
+    setValidity(dateEl,  dateOk,  'Please choose a valid future date.');
+    setValidity(countEl, countOk, 'Please select how many visitors.');
+    setValidity(reqEl,   reqOk,   'Special requests must be 300 characters or fewer.');
+
+    if (!nameOk || !emailOk || !phoneOk || !dateOk || !countOk || !reqOk) {
+      nameEl.reportValidity();
+      emailEl.reportValidity();
+      phoneEl.reportValidity();
+      dateEl.reportValidity();
+      countEl.reportValidity();
+      reqEl.reportValidity();
+      return;
+    }
+
+    alert('Visit request submitted! (UI only, no backend)');
+  });
+});
+</script>
+
+</body>
+</html>

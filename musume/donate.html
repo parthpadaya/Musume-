@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Museum - Donate</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Donation Cards */
+      .donation-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+      .donation-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      /* Progress bar */
+      .progress {
+        height: 25px;
+        border-radius: 12px;
+      }
+      .progress-bar {
+        font-weight: bold;
+      }
+      
+      /* Section fade-in */
+      .fade-section {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+      }
+      .fade-section.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="assets/logo/logo.png" alt="Museum Logo" width="40" height="40" class="d-inline-block align-text-top me-2" />
+          Museum
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="visit.html">Visit</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="donate.html">Donate</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Donate Section -->
+    <section class="py-5 mt-5 fade-section">
+      <div class="container">
+        <h2 class="text-center mb-4">Support the Museum</h2>
+        <p class="text-center mb-5">Your donations help us preserve history and inspire future generations.</p>
+
+        <!-- Donation Tiers -->
+        <div class="row g-4 mb-5 justify-content-center">
+          <div class="col-md-4">
+            <div class="card text-center donation-card p-3 shadow">
+              <h4 class="card-title">Bronze</h4>
+              <p class="card-text">$25</p>
+              <p class="card-text">Support basic operations of the museum.</p>
+              <a href="#donateForm" class="btn btn-primary">Donate Now</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card text-center donation-card p-3 shadow">
+              <h4 class="card-title">Silver</h4>
+              <p class="card-text">$50</p>
+              <p class="card-text">Help fund special exhibitions and events.</p>
+              <a href="#donateForm" class="btn btn-primary">Donate Now</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card text-center donation-card p-3 shadow">
+              <h4 class="card-title">Gold</h4>
+              <p class="card-text">$100</p>
+              <p class="card-text">Support education programs and museum maintenance.</p>
+              <a href="#donateForm" class="btn btn-primary">Donate Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donation Progress -->
+        <h5 class="mb-3 text-center">Donation Progress</h5>
+        <div class="progress mb-5">
+          <div class="progress-bar bg-success" role="progressbar" style="width: 65%">$6,500 of $10,000</div>
+        </div>
+
+        <!-- Donation Form -->
+        <!-- Donation Form -->
+        <div class="row justify-content-center" id="donateForm">
+          <div class="col-md-8">
+            <div class="card shadow p-4">
+              <form id="donationForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="fullName">Full Name</label>
+                  <input id="fullName" type="text" class="form-control" placeholder="Enter your name" required />
+                  <div class="invalid-feedback">Please enter your full name (at least two words).</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="email">Email Address</label>
+                  <input id="email" type="email" class="form-control" placeholder="Enter your email" required />
+                  <div class="invalid-feedback">Enter a valid email (e.g., user123@example.com).</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="amount">Donation Amount ($)</label>
+                  <input id="amount" type="number" class="form-control" placeholder="Enter amount" required />
+                  <div class="invalid-feedback">Please enter an amount of at least $1.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="message">Message (Optional)</label>
+                  <textarea id="message" class="form-control" rows="3" placeholder="Leave a message" maxlength="300"></textarea>
+                  <div class="invalid-feedback">Message must be 300 characters or fewer.</div>
+                </div>
+
+                <h5 class="mt-3">Payment Method</h5>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="payment" id="creditCard" value="card" checked />
+                  <label class="form-check-label" for="creditCard">Credit Card</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="radio" name="payment" id="paypal" value="paypal" />
+                  <label class="form-check-label" for="paypal">PayPal</label>
+                </div>
+                <div id="paymentError" class="invalid-feedback d-block" style="display:none;">Please select a payment method.</div>
+
+                <div class="mt-4">
+                  <button type="submit" class="btn btn-success w-100">Donate Now</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+      <p class="mb-0">&copy; 2025 Museum. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Scroll fade-in (kept from your page)
+document.addEventListener('DOMContentLoaded', () => {
+  const fadeSections = document.querySelectorAll('.fade-section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('show'); } });
+  }, {threshold: 0.1});
+  fadeSections.forEach(section => observer.observe(section));
+
+  // ---- Donate form validation (submit-only) ----
+  const form = document.getElementById('donationForm');
+  if (!form) return;
+
+  const nameEl = document.getElementById('fullName');
+  const emailEl = document.getElementById('email');
+  const amountEl = document.getElementById('amount');
+  const msgEl = document.getElementById('message');
+  const paymentError = document.getElementById('paymentError');
+
+  const namePattern  = /^\s*[A-Za-z]{2,}(?:[.'\-\s][A-Za-z]{2,})+\s*$/; 
+  const emailPattern = /^[a-zA-Z0-9._%+-]{3,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; 
+
+  function setValidity(el, ok, msg){
+    el.setCustomValidity('');
+    if (!ok) el.setCustomValidity(msg);
+    const valid = el.checkValidity();
+    el.classList.toggle('is-invalid', !valid);
+    el.classList.toggle('is-valid', valid);
+    return valid;
+  }
+
+  function validatePayment(){
+    const checked = form.querySelector('input[name="payment"]:checked');
+    const ok = !!checked;
+    paymentError.style.display = ok ? 'none' : 'block';
+    return ok;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const okName = setValidity(nameEl,  namePattern.test(nameEl.value.trim()), 'Please enter your full name (at least two words).');
+    const okMail = setValidity(emailEl, emailPattern.test(emailEl.value.trim()), 'Enter a valid email (e.g., user123@example.com).');
+    
+    const amt = parseFloat(amountEl.value);
+    const okAmt = setValidity(amountEl, !isNaN(amt) && amt >= 1, 'Please enter an amount of at least $1.');
+ 
+    const okMsg = setValidity(msgEl, (msgEl.value || '').length <= 300, 'Message must be 300 characters or fewer.');
+
+    const okPay = validatePayment();
+
+    if (!(okName && okMail && okAmt && okMsg && okPay)) {
+    
+      nameEl.reportValidity();
+      emailEl.reportValidity();
+      amountEl.reportValidity();
+      msgEl.reportValidity();
+      return;
+    }
+
+    alert('Thank you for your donation! (UI only, no backend)');
+  });
+});
+</script>
+
+  </body>
+</html>

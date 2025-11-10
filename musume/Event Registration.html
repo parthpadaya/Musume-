@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museum - Event Registration</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+.fade-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/logo/logo.png" alt="Museum Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+      Museum
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="visit.html">Visit</a></li>
+        <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Event Registration Form -->
+<section class="py-5 mt-5 fade-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Register for an Event</h2>
+    <p class="text-center mb-5">Fill in your details to secure your spot for upcoming museum events.</p>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow p-4">
+          <form id="eventForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="fullName">Full Name</label>
+              <input id="fullName" type="text" class="form-control" placeholder="Enter your full name" required>
+              <div class="invalid-feedback">Please enter your full name (at least two words).</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="email">Email Address</label>
+              <input id="email" type="email" class="form-control" placeholder="Enter your email" required>
+              <!-- updated helper text -->
+              <div class="invalid-feedback">Enter a valid email (e.g., user123@example.com).</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input id="phone" type="tel" class="form-control" placeholder="Enter your phone number" required>
+              <div class="invalid-feedback">Enter a valid phone number (10–15 digits).</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="eventSelect">Select Event</label>
+              <select id="eventSelect" class="form-select" required>
+                <option value="" selected>Select an event</option>
+                <option>Ancient History Lecture - Oct 15, 2025</option>
+                <option>Art Workshop - Nov 2, 2025</option>
+                <option>Cultural Music Night - Dec 10, 2025</option>
+              </select>
+              <div class="invalid-feedback">Please choose an event.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="participants">Number of Participants</label>
+              <select id="participants" class="form-select" required>
+                <option value="" selected>Choose</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+              <div class="invalid-feedback">Please select the number of participants.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="requests">Special Requests (Optional)</label>
+              <textarea id="requests" class="form-control" rows="3" placeholder="Any special requirements" maxlength="300"></textarea>
+              <div class="invalid-feedback">Special requests must be 300 characters or fewer.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register Now</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  <p class="mb-0">&copy; 2025 Museum. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Run after DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  // Fade-in sections (kept as-is, with a safe fallback)
+  try {
+    const fadeSections = document.querySelectorAll('.fade-section');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); });
+      }, { threshold: 0.1 });
+      fadeSections.forEach(section => observer.observe(section));
+    } else {
+      fadeSections.forEach(s => s.classList.add('show'));
+    }
+  } catch {
+    document.querySelectorAll('.fade-section').forEach(s => s.classList.add('show'));
+  }
+
+  // Validation (submit-only)
+  const form   = document.getElementById('eventForm');
+  if (!form) return;
+
+  const nameEl = document.getElementById('fullName');
+  const emailEl= document.getElementById('email');
+  const phoneEl= document.getElementById('phone');
+  const eventEl= document.getElementById('eventSelect');
+  const partEl = document.getElementById('participants');
+  const reqEl  = document.getElementById('requests');
+
+  const namePattern  = /^\s*[A-Za-z]{2,}(?:[.'\-\s][A-Za-z]{2,})+\s*$/; 
+  const emailPattern = /^[a-zA-Z0-9._%+-]{3,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const phoneAllowed = /^[\d\s()+-]{10,20}$/;
+  const digitsCount  = s => (s.match(/\d/g) || []).length;
+
+  function setValidity(el, ok, msg){
+    el.setCustomValidity('');
+    if (!ok) el.setCustomValidity(msg);
+    const isValid = el.checkValidity();
+    el.classList.toggle('is-invalid', !isValid);
+    el.classList.toggle('is-valid', isValid);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nameOk  = namePattern.test(nameEl.value.trim());
+    const emailOk = emailPattern.test(emailEl.value.trim());
+    const phoneV  = phoneEl.value.trim();
+    const phoneOk = phoneAllowed.test(phoneV) && digitsCount(phoneV) >= 10 && digitsCount(phoneV) <= 15;
+    const eventOk = !!eventEl.value;
+    const partOk  = !!partEl.value;
+    const reqOk   = (reqEl.value || '').length <= 300;
+
+    setValidity(nameEl,  nameOk,  'Please enter your full name (at least two words).');
+    setValidity(emailEl, emailOk, 'Enter a valid email (e.g., user123@example.com).');
+    setValidity(phoneEl, phoneOk, 'Enter a valid phone number (10–15 digits).');
+    setValidity(eventEl, eventOk, 'Please choose an event.');
+    setValidity(partEl,  partOk,  'Please select the number of participants.');
+    setValidity(reqEl,   reqOk,   'Special requests must be 300 characters or fewer.');
+
+    if (!nameOk || !emailOk || !phoneOk || !eventOk || !partOk || !reqOk) {
+      nameEl.reportValidity();
+      emailEl.reportValidity();
+      phoneEl.reportValidity();
+      eventEl.reportValidity();
+      partEl.reportValidity();
+      reqEl.reportValidity();
+      return;
+    }
+
+    alert('Event registration submitted! (UI only, no backend)');
+  });
+});
+</script>
+
+</body>
+</html>

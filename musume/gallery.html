@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museum - Gallery</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Gallery card hover zoom */
+.gallery-card {
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.gallery-card img {
+  transition: transform 0.3s ease;
+}
+.gallery-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Section fade-in */
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+.fade-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Filter buttons */
+.filter-btn {
+  margin: 0 5px 15px 5px;
+}
+.filter-btn.active {
+  background-color: #0d6efd;
+  color: white;
+}
+
+/* Lightbox overlay */
+#lightbox {
+  position: fixed;
+  display: none;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+}
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+#lightbox:target {
+  display: flex;
+}
+
+/* Carousel height */
+.carousel-item img {
+  height: 400px;
+  object-fit: cover;
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/logo/logo.png" alt="Museum Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+      Museum
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="visit.html">Visit</a></li>
+        <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Carousel Slider -->
+<section class="mt-5 pt-4">
+<div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="assets/images/gal1.jpg" class="d-block w-100" alt="Slide 1">
+    </div>
+    <div class="carousel-item">
+      <img src="assets/images/gal2.jpg" class="d-block w-100" alt="Slide 2">
+    </div>
+    <div class="carousel-item">
+      <img src="assets/images/gal3.jpg" class="d-block w-100" alt="Slide 3">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</section>
+
+<!-- Gallery Section -->
+<section class="py-5 fade-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Our Collection</h2>
+
+    <!-- Filter Buttons -->
+    <div class="text-center mb-4">
+      <button class="btn btn-outline-primary filter-btn active" data-filter="all">All</button>
+      <button class="btn btn-outline-primary filter-btn" data-filter="art">Art</button>
+      <button class="btn btn-outline-primary filter-btn" data-filter="history">History</button>
+      <button class="btn btn-outline-primary filter-btn" data-filter="sculpture">Sculptures</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="row g-4" id="gallery-grid">
+      <div class="col-sm-6 col-md-4 col-lg-3 gallery-card" data-category="art">
+        <a href="#lightbox" data-img="assets/images/gal1.jpg"><img src="assets/images/gal1.jpg" class="card-img-top" alt="Gallery Item"></a>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 gallery-card" data-category="history">
+        <a href="#lightbox" data-img="assets/images/gal2.jpg"><img src="assets/images/gal2.jpg" class="card-img-top" alt="Gallery Item"></a>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 gallery-card" data-category="sculpture">
+        <a href="#lightbox" data-img="assets/images/gal3.jpg"><img src="assets/images/gal3.jpg" class="card-img-top" alt="Gallery Item"></a>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 gallery-card" data-category="art">
+        <a href="#lightbox" data-img="assets/images/gal4.jpg"><img src="assets/images/gal4.jpg" class="card-img-top" alt="Gallery Item"></a>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 gallery-card" data-category="history">
+        <a href="#lightbox" data-img="assets/images/gal5.jpg"><img src="assets/images/gal5.jpg" class="card-img-top" alt="Gallery Item"></a>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3 gallery-card" data-category="sculpture">
+        <a href="#lightbox" data-img="assets/images/gal6.jpg"><img src="assets/images/gal6.jpg" class="card-img-top" alt="Gallery Item"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <img id="lightbox-img" src="" alt="Enlarged Image">
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  <p class="mb-0">&copy; 2025 Museum. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Scroll fade-in
+document.addEventListener('DOMContentLoaded', () => {
+  const fadeSections = document.querySelectorAll('.fade-section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  }, {threshold: 0.1});
+  fadeSections.forEach(section => observer.observe(section));
+
+  // Filter buttons
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.gallery-card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      cards.forEach(card => {
+        if(filter === 'all' || card.getAttribute('data-category') === filter){
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const galleryLinks = document.querySelectorAll('.gallery-card a');
+  galleryLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      lightboxImg.src = link.getAttribute('data-img');
+      lightbox.style.display = 'flex';
+    });
+  });
+  lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+  });
+});
+</script>
+
+</body>
+</html>

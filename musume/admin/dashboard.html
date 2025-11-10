@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Museum</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+  body { overflow-x: hidden; background-color: #f8f9fa; }
+  .sidebar { min-height: 100vh; background-color: #343a40; }
+  .sidebar a { color: #fff; text-decoration: none; display: block; padding: 15px; transition: all 0.3s; }
+  .sidebar a:hover, .sidebar a.active { background-color: #495057; }
+  .content { padding: 20px; }
+  .card:hover { transform: translateY(-5px); transition: 0.3s; }
+  .quick-actions button { margin-right: 10px; margin-bottom: 10px; }
+  table tr:hover { background-color: #f1f1f1; }
+  footer { background: #343a40; color: #fff; text-align: center; padding: 10px; margin-top: 30px; }
+</style>
+</head>
+
+<body>
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="sidebar flex-shrink-0">
+    <h3 class="text-white text-center py-3"><i class="bi bi-building"></i> Admin Panel</h3>
+    <a href="dashboard.html" class="active"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    <a href="manage-events.html"><i class="bi bi-calendar-event me-2"></i> Manage Events</a>
+    <a href="manage-gallery.html"><i class="bi bi-image me-2"></i> Manage Gallery</a>
+    <a href="manage-donations.html"><i class="bi bi-currency-dollar me-2"></i> Manage Donations</a>
+    <a href="manage-users.html"><i class="bi bi-people me-2"></i> Manage Users</a>
+    <a href="manage-feedback.html"><i class="bi bi-chat-dots me-2"></i> Manage Feedback</a>
+    <a href="settings.html"><i class="bi bi-gear me-2"></i> Settings</a>
+    <a href="../index.html"><i class="bi bi-arrow-left-circle me-2"></i> Back to Website</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content flex-grow-1">
+    <h2 class="mb-4">Dashboard Overview</h2>
+
+    <!-- Quick Stats Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-3">
+        <div class="card text-white bg-primary shadow">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-calendar-event me-2"></i> Events</h5>
+            <p class="card-text display-6">12</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-success shadow">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-image me-2"></i> Gallery</h5>
+            <p class="card-text display-6">45</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-warning shadow">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-currency-dollar me-2"></i> Donations</h5>
+            <p class="card-text display-6">25</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-danger shadow">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-people me-2"></i> Users</h5>
+            <p class="card-text display-6">130</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mb-4 quick-actions">
+      <button class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Add Event</button>
+      <button class="btn btn-success"><i class="bi bi-plus-circle me-2"></i>Add Gallery Image</button>
+      <button class="btn btn-warning"><i class="bi bi-plus-circle me-2"></i>Add Donation Record</button>
+      <button class="btn btn-danger"><i class="bi bi-plus-circle me-2"></i>Add User</button>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title">Events Over Time</h5>
+            <canvas id="eventsChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title">Donations Over Time</h5>
+            <canvas id="donationsChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visitor Analytics -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-12">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-graph-up"></i> Visitor Analytics</h5>
+            <canvas id="visitorsChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications + Recent Donations -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-bell"></i> Recent Notifications</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><i class="bi bi-info-circle text-primary me-2"></i> New user registered.</li>
+              <li class="list-group-item"><i class="bi bi-gift text-success me-2"></i> Donation received from John Doe.</li>
+              <li class="list-group-item"><i class="bi bi-calendar-check text-warning me-2"></i> Event “Art Night” scheduled.</li>
+              <li class="list-group-item"><i class="bi bi-image text-danger me-2"></i> 5 new images added to gallery.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow">
+          <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-cash-stack"></i> Recent Donations</h5>
+            <table class="table table-hover">
+              <thead>
+                <tr><th>#</th><th>Name</th><th>Amount</th><th>Date</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>John Doe</td><td>$150</td><td>Oct 8, 2025</td></tr>
+                <tr><td>2</td><td>Sarah Lee</td><td>$200</td><td>Oct 7, 2025</td></tr>
+                <tr><td>3</td><td>Alex Kim</td><td>$100</td><td>Oct 3, 2025</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Museum Admin Dashboard | Designed by Parth Padaya</p>
+    </footer>
+
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Events Chart
+  const ctxEvents = document.getElementById('eventsChart').getContext('2d');
+  new Chart(ctxEvents, {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+      datasets: [{
+        label: 'Events',
+        data: [3, 5, 4, 6, 7, 8, 12],
+        borderColor: 'rgba(13, 110, 253, 1)',
+        backgroundColor: 'rgba(13, 110, 253, 0.2)',
+        fill: true,
+        tension: 0.4
+      }]
+    }
+  });
+
+  // Donations Chart
+  const ctxDonations = document.getElementById('donationsChart').getContext('2d');
+  new Chart(ctxDonations, {
+    type: 'bar',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+      datasets: [{
+        label: 'Donations ($)',
+        data: [500, 800, 600, 700, 1000, 900, 1200],
+        backgroundColor: 'rgba(25, 135, 84, 0.7)',
+        borderColor: 'rgba(25, 135, 84, 1)',
+        borderWidth: 1
+      }]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+  });
+
+  // Visitors Chart
+  const ctxVisitors = document.getElementById('visitorsChart').getContext('2d');
+  new Chart(ctxVisitors, {
+    type: 'line',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [{
+        label: 'Visitors',
+        data: [120, 150, 130, 160, 180, 220, 200],
+        borderColor: 'rgba(255, 99, 132, 1)',
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        fill: true,
+        tension: 0.4
+      }]
+    }
+  });
+</script>
+
+</body>
+</html>

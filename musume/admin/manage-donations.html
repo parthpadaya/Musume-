@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Donations - Admin</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+body { overflow-x: hidden; background-color: #f8f9fa; }
+.sidebar { min-height: 100vh; background-color: #343a40; }
+.sidebar a { color: #fff; text-decoration: none; display: block; padding: 15px; }
+.sidebar a:hover, .sidebar a.active { background-color: #495057; }
+.content { padding: 20px; }
+.table-hover tbody tr:hover { background-color: #f1f1f1; }
+.badge-credit { background-color: #0d6efd; }
+.badge-paypal { background-color: #ffc107; color: #000; }
+.badge-cash { background-color: #198754; }
+.search-add { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; }
+footer { background: #343a40; color: #fff; text-align: center; padding: 10px; margin-top: 30px; border-radius: 5px; }
+.card:hover { transform: translateY(-5px); transition: 0.3s; }
+</style>
+</head>
+
+<body>
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="sidebar flex-shrink-0">
+    <h3 class="text-white text-center py-3">Admin Panel</h3>
+    <a href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    <a href="manage-events.html"><i class="bi bi-calendar-event me-2"></i> Manage Events</a>
+    <a href="manage-gallery.html"><i class="bi bi-image me-2"></i> Manage Gallery</a>
+    <a href="manage-donations.html" class="active"><i class="bi bi-currency-dollar me-2"></i> Manage Donations</a>
+    <a href="manage-users.html"><i class="bi bi-people me-2"></i> Manage Users</a>
+    <a href="../index.html"><i class="bi bi-arrow-left-circle me-2"></i> Back to Website</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content flex-grow-1">
+    <h2 class="mb-4">Manage Donations</h2>
+
+    <!-- Donation Statistics -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-3">
+        <div class="card text-white bg-success shadow">
+          <div class="card-body text-center">
+            <h5>Total Donations</h5>
+            <p class="display-6">$12,500</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-primary shadow">
+          <div class="card-body text-center">
+            <h5>Donations This Month</h5>
+            <p class="display-6">$2,100</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-warning shadow">
+          <div class="card-body text-center">
+            <h5>Pending</h5>
+            <p class="display-6">3</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-danger shadow">
+          <div class="card-body text-center">
+            <h5>Average Donation</h5>
+            <p class="display-6">$75</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="search-add mb-3">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <input type="text" id="searchInput" class="form-control w-50" placeholder="Search donations...">
+        <select id="filterMethod" class="form-select w-auto">
+          <option value="">All Methods</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="PayPal">PayPal</option>
+          <option value="Cash">Cash</option>
+        </select>
+      </div>
+      <div class="d-flex gap-2 mt-2 mt-md-0">
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addDonationModal"><i class="bi bi-plus-circle me-1"></i>Add Donation</button>
+        <button class="btn btn-secondary" id="exportBtn"><i class="bi bi-download me-1"></i>Export CSV</button>
+      </div>
+    </div>
+
+    <!-- Donations Table -->
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered table-hover" id="donationTable">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Donor Name</th>
+            <th>Email</th>
+            <th>Amount ($)</th>
+            <th>Message</th>
+            <th>Payment Method</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td><td>John Doe</td><td>john@example.com</td><td>50</td>
+            <td>Keep up the great work!</td>
+            <td><span class="badge badge-credit">Credit Card</span></td>
+            <td><span class="badge bg-success">Completed</span></td>
+            <td>Oct 8, 2025</td>
+            <td>
+              <button class="btn btn-primary btn-sm"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td><td>Jane Smith</td><td>jane@example.com</td><td>100</td>
+            <td>Love the museum!</td>
+            <td><span class="badge badge-paypal">PayPal</span></td>
+            <td><span class="badge bg-success">Completed</span></td>
+            <td>Oct 7, 2025</td>
+            <td>
+              <button class="btn btn-primary btn-sm"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td><td>Emma Wilson</td><td>emma@example.com</td><td>75</td>
+            <td>Donation for children art project.</td>
+            <td><span class="badge badge-cash">Cash</span></td>
+            <td><span class="badge bg-warning text-dark">Pending</span></td>
+            <td>Oct 9, 2025</td>
+            <td>
+              <button class="btn btn-primary btn-sm"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Donation Trend Chart -->
+    <div class="card shadow my-4">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-graph-up"></i> Donations Trend</h5>
+        <canvas id="donationsChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation example">
+      <ul class="pagination justify-content-center">
+        <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+      </ul>
+    </nav>
+
+    <!-- Add Donation Modal -->
+    <div class="modal fade" id="addDonationModal" tabindex="-1" aria-labelledby="addDonationLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addDonationLabel">Add Donation</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="addDonationForm">
+              <div class="mb-3">
+                <label class="form-label">Donor Name</label>
+                <input type="text" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Amount ($)</label>
+                <input type="number" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="2"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Payment Method</label>
+                <select class="form-select">
+                  <option>Credit Card</option>
+                  <option>PayPal</option>
+                  <option>Cash</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success w-100">Add Donation</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Museum Admin Dashboard | Manage Donations Module</p>
+    </footer>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Search Filter
+  const searchInput = document.getElementById('searchInput');
+  const donationTable = document.getElementById('donationTable');
+  searchInput.addEventListener('input', () => {
+    const filter = searchInput.value.toLowerCase();
+    Array.from(donationTable.rows).forEach(row => {
+      row.style.display = row.innerText.toLowerCase().includes(filter) ? '' : 'none';
+    });
+  });
+
+  // Filter by Payment Method
+  document.getElementById('filterMethod').addEventListener('change', (e) => {
+    const value = e.target.value.toLowerCase();
+    Array.from(donationTable.rows).forEach(row => {
+      const method = row.cells[5].innerText.toLowerCase();
+      row.style.display = !value || method.includes(value) ? '' : 'none';
+    });
+  });
+
+  // Export CSV
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    let csv = '';
+    const rows = donationTable.querySelectorAll('tr');
+    rows.forEach(row => {
+      const cols = Array.from(row.querySelectorAll('td,th')).map(c => c.innerText);
+      csv += cols.join(',') + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'donations.csv';
+    link.click();
+  });
+
+  // Add Donation Demo
+  document.getElementById('addDonationForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Donation added (demo). Connect to backend to save.');
+    this.reset();
+    bootstrap.Modal.getInstance(document.getElementById('addDonationModal')).hide();
+  });
+
+  // Chart.js Donation Trend
+  const ctx = document.getElementById('donationsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+      datasets: [{
+        label: 'Donation Amount ($)',
+        data: [500, 600, 700, 900, 1000, 1200, 800, 950, 1100, 1300],
+        borderColor: 'rgba(25,135,84,1)',
+        backgroundColor: 'rgba(25,135,84,0.2)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+  });
+</script>
+</body>
+</html>

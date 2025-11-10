@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museum - Home</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Hero with overlay animation */
+.hero {
+    height: 100vh;
+    background: url('assets/images/hero.jpg') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.5);
+    animation: fadeOverlay 3s ease-in-out infinite alternate;
+}
+@keyframes fadeOverlay {
+    0% {background: rgba(0,0,0,0.5);}
+    50% {background: rgba(0,0,0,0.3);}
+    100% {background: rgba(0,0,0,0.5);}
+}
+.hero .container {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.5s ease-out;
+}
+@keyframes fadeUp {
+    0% {opacity:0; transform: translateY(30px);}
+    100% {opacity:1; transform: translateY(0);}
+}
+
+/* Highlight cards hover */
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Sections fade-in */
+.fade-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+.fade-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Testimonials cards */
+.testimonial {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    transition: transform 0.3s;
+}
+.testimonial:hover {
+    transform: scale(1.03);
+}
+
+/* Footer */
+footer {
+    background-color: #343a40;
+    color: #fff;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/logo/logo.png" alt="Museum Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+      Museum
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="visit.html">Visit</a></li>
+        <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero d-flex align-items-center text-center text-white">
+<div class="container">
+<h1 class="display-3">Welcome to the Museum</h1>
+<p class="lead">Discover history, art, and culture</p>
+<a href="visit.html" class="btn btn-primary btn-lg mt-3">Plan Your Visit</a>
+</div>
+</header>
+
+<!-- Highlights Section -->
+<section class="py-5 fade-section">
+<div class="container text-center">
+<h2 class="mb-4">Highlights</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="card h-100 shadow">
+<img src="assets/images/Ancient Artifacts.jpg" class="card-img-top" alt="Exhibit">
+<div class="card-body">
+<h5 class="card-title">Ancient Artifacts</h5>
+<p class="card-text">Explore rare and precious artifacts from history.</p>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card h-100 shadow">
+<img src="assets/images/Modern Exhibitions.jpg" class="card-img-top" alt="Exhibit">
+<div class="card-body">
+<h5 class="card-title">Modern Exhibitions</h5>
+<p class="card-text">Experience contemporary art and interactive displays.</p>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card h-100 shadow">
+<img src="assets/images/Cultural Events.jpg" class="card-img-top" alt="Cultural Events">
+<div class="card-body">
+<h5 class="card-title">Cultural Events</h5>
+<p class="card-text">Join us for lectures, workshops, and performances.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="py-5 bg-light fade-section">
+<div class="container text-center">
+<h2 class="mb-4">Upcoming Events</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="card shadow">
+<img src="assets/images/History Lecture.jpg" class="card-img-top" alt="Event">
+<div class="card-body">
+<h5 class="card-title">History Lecture</h5>
+<p class="card-text">Oct 15, 2025 - Guest historian lecture.</p>
+<a href="events.html" class="btn btn-outline-primary btn-sm">Learn More</a>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card shadow">
+<img src="assets/images/Art Workshop.jpg" class="card-img-top" alt="Event">
+<div class="card-body">
+<h5 class="card-title">Art Workshop</h5>
+<p class="card-text">Nov 2, 2025 - Hands-on painting workshop.</p>
+<a href="events.html" class="btn btn-outline-primary btn-sm">Learn More</a>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card shadow">
+<img src="assets/images/Music Night.jpg" class="card-img-top" alt="Event">
+<div class="card-body">
+<h5 class="card-title">Music Night</h5>
+<p class="card-text">Dec 10, 2025 - Live cultural music performance.</p>
+<a href="events.html" class="btn btn-outline-primary btn-sm">Learn More</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About Section -->
+<section class="py-5 bg-light fade-section">
+  <div class="container text-center">
+    <h2 class="mb-4">About Us</h2>
+    <p class="lead">The Museum is dedicated to preserving and showcasing the rich heritage of history, art, and culture. Since its founding, our mission has been to inspire, educate, and engage visitors through exhibitions, workshops, and cultural events.</p>
+  </div>
+</section>
+
+<!-- FAQs Section -->
+<section class="py-5 fade-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq1">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+            What are the museum opening hours?
+          </button>
+        </h2>
+        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">We are open from 9:00 AM to 6:00 PM, Tuesday to Sunday. Closed on Mondays.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+            Is there parking available?
+          </button>
+        </h2>
+        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">Yes, free parking is available for all visitors near the main entrance.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq3">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+            Do you offer guided tours?
+          </button>
+        </h2>
+        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">Yes, guided tours are available daily at 11 AM and 3 PM. Book online in advance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5 fade-section">
+<div class="container text-center">
+<h2 class="mb-4">Visitor Testimonials</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="testimonial shadow">
+<p>"Amazing exhibits! I learned so much about ancient civilizations."</p>
+<h6>- Alice W.</h6>
+</div>
+</div>
+<div class="col-md-4">
+<div class="testimonial shadow">
+<p>"Great interactive sessions and workshops for kids and adults."</p>
+<h6>- Mark T.</h6>
+</div>
+</div>
+<div class="col-md-4">
+<div class="testimonial shadow">
+<p>"Beautiful museum! Highly recommend visiting with family."</p>
+<h6>- Sarah K.</h6>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Call-to-Action Banner -->
+<section class="py-5 text-center text-white fade-section" style="background: url('assets/images/banner.jpg') center/cover no-repeat;">
+  <div class="container">
+    <h2 class="mb-3">Plan Your Museum Experience Today!</h2>
+    <a href="visit.html" class="btn btn-lg btn-light">Book Tickets</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+
+      <!-- About -->
+      <div class="col-md-4 mb-4">
+        <h5>About the Museum</h5>
+        <p>Explore history, art, and culture through our exhibits and events. Join us to experience the richness of heritage.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+          <li><a href="events.html" class="text-white text-decoration-none">Events</a></li>
+          <li><a href="visit.html" class="text-white text-decoration-none">Visit</a></li>
+          <li><a href="donate.html" class="text-white text-decoration-none">Donate</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3 mb-4">
+        <h5>Contact Us</h5>
+        <p><i class="bi bi-geo-alt-fill"></i> 123 Museum Street, City, Country</p>
+        <p><i class="bi bi-envelope-fill"></i> info@museum.com</p>
+        <p><i class="bi bi-telephone-fill"></i> +123 456 7890</p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3 mb-4">
+        <h5>Subscribe</h5>
+        <p>Get the latest news about exhibitions and events.</p>
+        <form class="d-flex">
+          <input type="email" class="form-control me-2" placeholder="Enter email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="bg-secondary">
+
+    <!-- Social Media -->
+    <div class="d-flex justify-content-center mb-3">
+      <a href="#" class="text-white mx-2 fs-5"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="text-white mx-2 fs-5"><i class="bi bi-twitter"></i></a>
+      <a href="#" class="text-white mx-2 fs-5"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="text-white mx-2 fs-5"><i class="bi bi-youtube"></i></a>
+    </div>
+
+    <!-- Copyright -->
+    <p class="text-center mb-0">&copy; 2025 Museum. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const fadeSections = document.querySelectorAll('.fade-section');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('show');
+            }
+        });
+    }, {threshold: 0.1});
+    fadeSections.forEach(section => observer.observe(section));
+});
+</script>
+</body>
+</html>
